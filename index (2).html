@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabor da Terra - Cardápio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body{
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f5efe8;
+      color:#2c3e50;
+      padding:20px;
+      max-width:1200px;
+      margin:0 auto;
+      line-height:1.6;
+    }
+
+    /* ===========================================
+       TOPBAR NORMAL (NÃO FIXA)
+       =========================================== */
+    .topbar{
+      position: static;
+      background: rgba(245,239,232,0.92);
+      border-bottom: 1px solid rgba(211, 84, 0, 0.2);
+      padding: 10px 0 12px;
+    }
+
+    .topbar-inner{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0;
+    }
+
+    /* Header elegante - nova identidade visual */
+    .header{
+      text-align:center;
+      margin-bottom:18px;
+      padding: 30px 20px;
+      background: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+      border-radius:12px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.08);
+      position:relative;
+      overflow:hidden;
+    }
+    .header::before{
+      content:'';
+      position:absolute;
+      top:0; left:0; right:0;
+      height:4px;
+      background:linear-gradient(90deg,#d35400,#e67e22,#d35400);
+    }
+    .header h1{
+      font-family:'Playfair Display', serif;
+      font-size:3.5rem;
+      color:#2c3e50;
+      margin-bottom:10px;
+      font-weight:600;
+      letter-spacing:1px;
+    }
+    .header h2{
+      font-size:1.4rem;
+      color:#d35400;
+      font-weight:400;
+      margin-bottom:20px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+    .header-tagline{
+      color:#34495e;
+      font-size:1.1rem;
+      max-width:600px;
+      margin:20px auto 0;
+      line-height:1.8;
+      font-style:italic;
+    }
+
+    /* Barra de busca */
+    .busca-container{
+      margin-bottom: 14px;
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto 14px;
+      display:none;
+    }
+    .busca-input{
+      width:100%;
+      padding:18px 25px 18px 55px;
+      border:1px solid #e0d6c8;
+      border-radius:50px;
+      font-size:1.05rem;
+      background:white;
+      transition:all .3s ease;
+      box-shadow:0 4px 15px rgba(0,0,0,.05);
+      font-family:'Montserrat', sans-serif;
+      padding-right: 60px;
+    }
+    .busca-input:focus{
+      outline:none;
+      border-color:#d35400;
+      box-shadow:0 6px 20px rgba(211, 84, 0, 0.15);
+    }
+    .busca-icon{
+      position:absolute;
+      left:25px;
+      top:50%;
+      transform:translateY(-50%);
+      color:#d35400;
+      font-size:1.2rem;
+      z-index: 2;
+    }
+    
+    /* Botão X para limpar busca */
+    .busca-limpar{
+      position:absolute;
+      right:25px;
+      top:50%;
+      transform:translateY(-50%);
+      background:none;
+      border:none;
+      color:#999;
+      font-size:1.2rem;
+      cursor:pointer;
+      width:24px;
+      height:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      transition:all .2s ease;
+      z-index: 2;
+    }
+    .busca-limpar:hover{
+      color:#d35400;
+      background-color:rgba(211, 84, 0, 0.1);
+    }
+    .busca-limpar:active{
+      transform:translateY(-50%) scale(0.9);
+    }
+
+    /* Menu de navegação */
+    .menu-navegacao{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      padding:0 10px;
+      margin-bottom: 6px;
+    }
+    .menu-item{
+      padding: 12px 22px;
+      background:white;
+      border:1px solid #e0d6c8;
+      border-radius:50px;
+      cursor:pointer;
+      font-size: .98rem;
+      font-weight:500;
+      transition:all .25s ease;
+      color:#34495e;
+      font-family:'Montserrat', sans-serif;
+      white-space: nowrap;
+    }
+    .menu-item:hover{
+      background:#f5f0e8;
+      transform:translateY(-2px);
+      border-color:#d35400;
+    }
+    .menu-item.ativo{
+      background:#d35400;
+      color:white;
+      border-color:#d35400;
+    }
+
+    .page-content{
+      padding-top: 16px;
+    }
+
+    .container{
+      background:white;
+      padding:40px;
+      border-radius:12px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.08);
+      margin-bottom:40px;
+    }
+
+    .secao-titulo{
+      font-family:'Playfair Display', serif;
+      color:#2c3e50;
+      margin:40px 0 25px;
+      padding-bottom:15px;
+      border-bottom:2px solid #f0e9df;
+      font-size:2.2rem;
+      font-weight:600;
+      position:relative;
+    }
+    .secao-titulo::after{
+      content:'';
+      position:absolute;
+      bottom:-2px;
+      left:0;
+      width:60px;
+      height:2px;
+      background:#d35400;
+    }
+    .secao-titulo.especial{ color:#d35400; }
+    .secao-titulo.especial::after{ background:#d35400; }
+
+    .home-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap:25px;
+      margin:30px 0;
+    }
+    .categoria-card{
+      background:#fcfaf7;
+      border:1px solid #f0e9df;
+      border-radius:8px;
+      padding:25px;
+      transition: all .3s ease;
+      cursor:pointer;
+    }
+    .categoria-card:hover{
+      transform: translateY(-5px);
+      border-color:#d4c9b8;
+      box-shadow:0 8px 25px rgba(0,0,0,.1);
+    }
+    .categoria-titulo{
+      font-family:'Playfair Display', serif;
+      font-size:1.8rem;
+      color:#2c3e50;
+      margin-bottom:20px;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .categoria-icon{ color:#d35400; font-size:1.4rem; }
+    .categoria-itens{ display:flex; flex-direction:column; gap:12px; }
+    .categoria-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 0;
+      border-bottom:1px dashed #e0d6c8;
+    }
+    .categoria-item:last-child{ border-bottom:none; }
+    .item-nome-home{ font-size:1rem; color:#34495e; flex:1; }
+    .item-preco-home{
+      font-family:'Playfair Display', serif;
+      font-size:1.2rem;
+      font-weight:600;
+      color:#2c3e50;
+      min-width:80px;
+      text-align:right;
+    }
+
+    .item-lista{ margin-bottom:40px; }
+    .item{
+      margin-bottom:20px;
+      padding:25px;
+      border:1px solid #f0e9df;
+      border-radius:8px;
+      background:#fcfaf7;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      transition:all .3s ease;
+      position: relative;
+    }
+    .item:hover{
+      border-color:#d4c9b8;
+      background:white;
+      transform:translateY(-2px);
+      box-shadow:0 5px 20px rgba(0,0,0,.05);
+    }
+    .item-info{ 
+      flex:1; 
+      padding-right:20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .item-nome{
+      font-family:'Playfair Display', serif;
+      font-weight:600;
+      font-size:1.4rem;
+      color:#2c3e50;
+      margin-bottom:8px;
+    }
+    .item-descricao{
+      color:#34495e;
+      font-size:.95rem;
+      line-height:1.6;
+      margin-bottom:5px;
+      font-style:italic;
+    }
+    .item-ingredientes{
+      color:#d35400;
+      font-size:.9rem;
+      line-height:1.5;
+      margin-top:10px;
+      margin-bottom: 15px;
+    }
+    .item-preco-container{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      min-width: 120px;
+    }
+    .item-preco{
+      font-family:'Playfair Display', serif;
+      font-size:1.6rem;
+      font-weight:600;
+      color:#2c3e50;
+      text-align:right;
+    }
+
+    .item-com-imagem{
+      display:grid;
+      grid-template-columns:140px 1fr auto;
+      gap:25px;
+      align-items:start;
+    }
+    .item-imagem{
+      width:140px;
+      height:120px;
+      object-fit:cover;
+      border-radius:6px;
+      border:1px solid #e0d6c8;
+    }
+
+    .separador{
+      height:1px;
+      background:linear-gradient(90deg, transparent, #e0d6c8, transparent);
+      margin:40px 0;
+      position:relative;
+    }
+    .separador::before{
+      content:'✦';
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      background:white;
+      padding:0 15px;
+      color:#d35400;
+      font-size:1.2rem;
+    }
+
+    .contador-resultados{
+      text-align:center;
+      color:#d35400;
+      margin:20px 0;
+      font-style:italic;
+      display:none;
+    }
+    
+    /* Mensagem de nenhum resultado */
+    .nenhum-resultado {
+      text-align: center;
+      padding: 50px 20px;
+      background: #fcfaf7;
+      border-radius: 12px;
+      border: 2px dashed #e0d6c8;
+      margin: 30px 0;
+      display: none;
+    }
+    
+    .nenhum-resultado i {
+      font-size: 3rem;
+      color: #d4c9b8;
+      margin-bottom: 20px;
+    }
+    
+    .nenhum-resultado h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #d35400;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    
+    .nenhum-resultado p {
+      color: #34495e;
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 25px;
+    }
+    
+    .nenhum-resultado .termo-busca {
+      background-color: rgba(211, 84, 0, 0.1);
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-style: italic;
+      color: #d35400;
+      display: inline-block;
+      margin: 10px 0;
+    }
+
+    .rodape{
+      text-align:center;
+      margin-top:60px;
+      padding-top:30px;
+      border-top:1px solid #f0e9df;
+      color:#34495e;
+      font-size:.9rem;
+    }
+    .rodape-info{
+      display:flex;
+      justify-content:center;
+      gap:30px;
+      margin-top:20px;
+      flex-wrap:wrap;
+    }
+    .info-item{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:#d35400;
+    }
+
+    .btn-voltar-home{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:#d35400;
+      color:white;
+      border:none;
+      padding:10px 20px;
+      border-radius:50px;
+      cursor:pointer;
+      font-size:.9rem;
+      margin:0 auto 30px;
+      transition:all .3s ease;
+    }
+    .btn-voltar-home:hover{
+      background:#b34500;
+      transform:translateY(-2px);
+    }
+
+    /* ===========================================
+       BOTÃO "TOPO" FLUTUANTE
+       =========================================== */
+    .btn-topo{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1000;
+      display: none;
+      border: 1px solid rgba(224,214,200,0.9);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 12px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      color:#34495e;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .btn-topo:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.14);
+    }
+    .btn-topo:active{
+      transform: translateY(0px);
+    }
+
+    /* ===========================================
+       BOTÃO "PEDIR PARA VIAGEM"
+       =========================================== */
+    .btn-viagem {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 1000;
+      border: 1px solid rgba(211, 84, 0, 0.3);
+      background: rgba(211, 84, 0, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 14px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      color: white;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .btn-viagem:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+      background: rgba(179, 69, 0, 0.95);
+    }
+
+    .btn-viagem:active {
+      transform: translateY(0);
+    }
+
+    .btn-viagem i {
+      font-size: 1.1rem;
+    }
+
+    /* ===========================================
+       ESTILOS PARA OS JOGOS INFANTIS
+       =========================================== */
+    .jogos-container {
+      padding: 20px 0;
+    }
+
+    .jogos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .jogo-card {
+      background: #fcfaf7;
+      border: 2px solid #e0d6c8;
+      border-radius: 12px;
+      padding: 25px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+    }
+
+    .jogo-card:hover {
+      transform: translateY(-5px);
+      border-color: #d35400;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .jogo-icone {
+      font-size: 3rem;
+      color: #d35400;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #f5f0e8, #e8e0d5);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jogo-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .jogo-descricao {
+      color: #34495e;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .jogo-btn {
+      background: #d35400;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+      width: 100%;
+      max-width: 200px;
+    }
+
+    .jogo-btn:hover {
+      background: #b34500;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(211, 84, 0, 0.3);
+    }
+
+    /* Modal para os jogos */
+    .jogo-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-conteudo {
+      background: white;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0e9df;
+    }
+
+    .modal-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .fechar-modal {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #d35400;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .fechar-modal:hover {
+      background-color: #f5f0e8;
+      color: #2c3e50;
+    }
+
+    /* Estilos específicos para cada jogo - mantidos do original */
+    .pintura-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .desenho-container {
+      width: 100%;
+      max-width: 500px;
+      height: 300px;
+      border: 2px dashed #e0d6c8;
+      border-radius: 10px;
+      background-color: white;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    #canvasPintura {
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      background-color: white;
+    }
+
+    .cores-container {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .cor-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid white;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .cor-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .cor-btn.ativo {
+      border-color: #2c3e50;
+      transform: scale(1.1);
+    }
+
+    .ferramentas-pintura {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .ferramenta-btn {
+      background: #f5f0e8;
+      border: 2px solid #e0d6c8;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .ferramenta-btn:hover {
+      background: #e8e0d5;
+    }
+
+    .ferramenta-btn.ativo {
+      background: #d35400;
+      color: white;
+      border-color: #d35400;
+    }
+
+    .tamanho-pincel {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .tamanho-pincel input {
+      width: 150px;
+    }
+
+    /* Jogo da memória */
+    .memoria-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .memoria-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .carta {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #d35400, #e67e22);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      transform-style: preserve-3d;
+      transform: rotateY(180deg);
+      position: relative;
+    }
+
+    .carta.virada {
+      transform: rotateY(0);
+      background: #f5f0e8;
+      color: #2c3e50;
+    }
+
+    .carta.encontrada {
+      background: #e8f5e8;
+      color: #27ae60;
+      cursor: default;
+    }
+
+    .carta::before {
+      content: "?";
+      position: absolute;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .carta.virada::before {
+      display: none;
+    }
+
+    /* Jogo da forca */
+    .forca-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .forca-visual {
+      position: relative;
+      width: 200px;
+      height: 250px;
+    }
+
+    .forca-parte {
+      position: absolute;
+      background-color: #d35400;
+      border-radius: 3px;
+    }
+
+    .base {
+      width: 150px;
+      height: 10px;
+      bottom: 0;
+      left: 25px;
+    }
+
+    .poste {
+      width: 10px;
+      height: 200px;
+      left: 35px;
+      bottom: 10px;
+    }
+
+    .topo {
+      width: 100px;
+      height: 10px;
+      left: 35px;
+      top: 0;
+    }
+
+    .corda {
+      width: 5px;
+      height: 30px;
+      left: 125px;
+      top: 10px;
+      background-color: #34495e;
+    }
+
+    .cabeca {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 5px solid #d35400;
+      left: 105px;
+      top: 40px;
+      display: none;
+    }
+
+    .corpo {
+      width: 5px;
+      height: 60px;
+      background-color: #d35400;
+      left: 127.5px;
+      top: 85px;
+      display: none;
+    }
+
+    .braco-esquerdo, .braco-direito {
+      width: 40px;
+      height: 5px;
+      background-color: #d35400;
+      top: 100px;
+      display: none;
+    }
+
+    .braco-esquerdo {
+      left: 87.5px;
+      transform: rotate(45deg);
+    }
+
+    .braco-direito {
+      left: 127.5px;
+      transform: rotate(-45deg);
+    }
+
+    .perna-esquerda, .perna-direita {
+      width: 40px;
+      height: 5px;
+      background-color: #d35400;
+      top: 140px;
+      display: none;
+    }
+
+    .perna-esquerda {
+      left: 87.5px;
+      transform: rotate(45deg);
+    }
+
+    .perna-direita {
+      left: 127.5px;
+      transform: rotate(-45deg);
+    }
+
+    .palavra-container {
+      display: flex;
+      gap: 10px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .letra-palavra {
+      width: 40px;
+      height: 50px;
+      border-bottom: 3px solid #d35400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .teclado {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      max-width: 500px;
+    }
+
+    .tecla {
+      width: 40px;
+      height: 40px;
+      background: #f5f0e8;
+      border: 2px solid #e0d6c8;
+      border-radius: 5px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tecla:hover {
+      background: #e8e0d5;
+    }
+
+    .tecla.usada {
+      background: #d4c9b8;
+      color: #999;
+      cursor: default;
+    }
+
+    .tecla.correta {
+      background: #e8f5e8;
+      color: #27ae60;
+    }
+
+    .tecla.errada {
+      background: #f5e8e8;
+      color: #e74c3c;
+    }
+
+    /* Jogo de labirinto */
+    .labirinto-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .labirinto-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 2px;
+      margin: 20px auto;
+    }
+
+    .celula {
+      width: 30px;
+      height: 30px;
+      background-color: #f5f0e8;
+      border: 1px solid #e0d6c8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .celula {
+        width: 25px;
+        height: 25px;
+      }
+    }
+
+    .celula.parede {
+      background-color: #d35400;
+    }
+
+    .celula.inicio {
+      background-color: #e8f5e8;
+    }
+
+    .celula.fim {
+      background-color: #f5e8e8;
+    }
+
+    .celula.jogador {
+      background-color: #d35400;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.8rem;
+    }
+
+    .controles-labirinto {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .controles-setas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .controle-btn {
+      width: 50px;
+      height: 50px;
+      background: #f5f0e8;
+      border: 2px solid #e0d6c8;
+      border-radius: 8px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .controle-btn:hover {
+      background: #e8e0d5;
+    }
+
+    /* Jogo de ligar pontos */
+    .ligar-pontos-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #canvasPontos {
+      width: 100%;
+      max-width: 500px;
+      height: 300px;
+      border: 2px solid #e0d6c8;
+      border-radius: 10px;
+      background-color: white;
+      margin: 20px 0;
+    }
+
+    .instrucoes-jogo {
+      background: #fcfaf7;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 2px solid #f0e9df;
+    }
+
+    .instrucoes-jogo h3 {
+      font-family: 'Playfair Display', serif;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .instrucoes-jogo ul {
+      padding-left: 20px;
+      color: #34495e;
+    }
+
+    .instrucoes-jogo li {
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 768px){
+      .header h1{ font-size:2.5rem; }
+      .menu-navegacao{ gap:8px; }
+      .menu-item{ padding:10px 16px; font-size:.92rem; }
+      .container{ padding:25px; }
+      .secao-titulo{ font-size:1.8rem; }
+      .item{ flex-direction:column; }
+      .item-preco{ margin-top:15px; text-align:left; }
+      .categoria-card{ padding:20px; }
+      
+      /* Ajustes para os botões flutuantes em mobile */
+      .btn-viagem {
+        left: 12px;
+        bottom: 12px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+      }
+      
+      .btn-topo {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .jogos-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .modal-conteudo {
+        padding: 20px;
+        width: 95%;
+      }
+      
+      .modal-titulo {
+        font-size: 1.8rem;
+      }
+    }
+
+    @keyframes fadeIn{
+      from{ opacity:0; transform:translateY(10px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .fade-in{ animation: fadeIn .5s ease-out; }
+    .pulse { animation: pulse 1.5s infinite; }
+  </style>
+</head>
+
+<body>
+  <div class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="header fade-in" id="topbar-hero">
+        <h1>Sabor da Terra</h1>
+        <h2>Cardápio Digital</h2>
+        <p class="header-tagline">
+          Sabores autênticos da culinária brasileira, preparados com ingredientes frescos e muito amor. Uma experiência que aquece o coração.
+        </p>
+      </div>
+
+      <!-- Busca (só categorias) -->
+      <div class="busca-container fade-in" id="topbar-search">
+        <input type="text" class="busca-input" placeholder="Buscar prato ou ingrediente..." id="busca-input">
+        <i class="fas fa-search busca-icon"></i>
+        <button class="busca-limpar" id="busca-limpar" aria-label="Limpar busca">
+          ×
+        </button>
+      </div>
+
+      <div class="menu-navegacao fade-in">
+        <button class="menu-item" onclick="mostrarHome()">Início</button>
+        <button class="menu-item" onclick="mostrarCategoria('pratos')">Pratos Típicos</button>
+        <button class="menu-item" onclick="mostrarCategoria('petiscos')">Petiscos</button>
+        <button class="menu-item" onclick="mostrarCategoria('porcoes')">Porções</button>
+        <button class="menu-item" onclick="mostrarCategoria('doces')">Doces Caseiros</button>
+        <button class="menu-item" onclick="mostrarCategoria('bebidas')">Bebidas</button>
+        <button class="menu-item" onclick="mostrarCategoria('jogos')">Jogos Infantis</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="contador-resultados" id="contador-resultados">
+      <span id="numero-resultados">0</span> resultados encontrados
+    </div>
+    
+    <!-- Mensagem quando não houver resultados -->
+    <div class="nenhum-resultado" id="nenhum-resultado">
+      <i class="fas fa-search"></i>
+      <h3>Nenhum resultado encontrado</h3>
+      <p>Não encontramos nenhum item correspondente a:</p>
+      <div class="termo-busca" id="termo-busca"></div>
+      <p>Tente buscar por outros termos ou navegue pelas categorias.</p>
+    </div>
+
+    <div class="container fade-in" id="home-container">
+      <h2 class="secao-titulo">Nossas Especialidades</h2>
+      <p style="text-align:center; color:#34495e; margin-bottom:30px;">
+        Explore nosso cardápio completo selecionando uma categoria abaixo
+      </p>
+
+      <div class="home-grid">
+        <div class="categoria-card" onclick="mostrarCategoria('pratos')">
+          <h3 class="categoria-titulo"><i class="fas fa-utensils categoria-icon"></i> Pratos Típicos</h3>
+          <div class="categoria-itens">
+            <div class="categoria-item"><span class="item-nome-home">Feijoada Completa</span><span class="item-preco-home">R$ 42,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Baião de Dois</span><span class="item-preco-home">R$ 32,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Moqueca Baiana</span><span class="item-preco-home">R$ 48,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Galinhada Caipira</span><span class="item-preco-home">R$ 36,90</span></div>
+          </div>
+        </div>
+
+        <div class="categoria-card" onclick="mostrarCategoria('petiscos')">
+          <h3 class="categoria-titulo"><i class="fas fa-drumstick-bite categoria-icon"></i> Petiscos</h3>
+          <div class="categoria-itens">
+            <div class="categoria-item"><span class="item-nome-home">Bolinhos de Bacalhau</span><span class="item-preco-home">R$ 28,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Coxinha de Frango</span><span class="item-preco-home">R$ 24,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Pastel de Carne</span><span class="item-preco-home">R$ 22,90</span></div>
+          </div>
+        </div>
+
+        <div class="categoria-card" onclick="mostrarCategoria('porcoes')">
+          <h3 class="categoria-titulo"><i class="fas fa-utensil-spoon categoria-icon"></i> Porções</h3>
+          <div class="categoria-itens">
+            <div class="categoria-item"><span class="item-nome-home">Mandioca Frita</span><span class="item-preco-home">R$ 18,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Polenta Frita</span><span class="item-preco-home">R$ 19,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Batata com Bacon</span><span class="item-preco-home">R$ 22,90</span></div>
+          </div>
+        </div>
+
+        <div class="categoria-card" onclick="mostrarCategoria('doces')">
+          <h3 class="categoria-titulo"><i class="fas fa-candy-cane categoria-icon"></i> Doces Caseiros</h3>
+          <div class="categoria-itens">
+            <div class="categoria-item"><span class="item-nome-home">Pudim de Leite</span><span class="item-preco-home">R$ 12,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Romeu e Julieta</span><span class="item-preco-home">R$ 14,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Bolo de Rolo</span><span class="item-preco-home">R$ 13,90</span></div>
+          </div>
+        </div>
+
+        <div class="categoria-card" onclick="mostrarCategoria('bebidas')">
+          <h3 class="categoria-titulo"><i class="fas fa-coffee categoria-icon"></i> Bebidas</h3>
+          <div class="categoria-itens">
+            <div class="categoria-item"><span class="item-nome-home">Suco de Caju</span><span class="item-preco-home">R$ 8,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Caldo de Cana</span><span class="item-preco-home">R$ 7,90</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Guaraná Jesus</span><span class="item-preco-home">R$ 6,90</span></div>
+          </div>
+        </div>
+        
+        <div class="categoria-card pulse" onclick="mostrarCategoria('jogos')" style="border-color: #d35400;">
+          <h3 class="categoria-titulo"><i class="fas fa-child categoria-icon"></i> Jogos Infantis</h3>
+          <div class="categoria-itens">
+            <div class="categoria-item"><span class="item-nome-home">Pintura Digital</span><span class="item-preco-home">Grátis</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Jogo da Memória</span><span class="item-preco-home">Grátis</span></div>
+            <div class="categoria-item"><span class="item-nome-home">Jogo da Forca</span><span class="item-preco-home">Grátis</span></div>
+            <div class="categoria-item"><span class="item-nome-home">+ 2 Jogos</span><span class="item-preco-home">Grátis</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" id="categorias-container" style="display:none;">
+      <button class="btn-voltar-home" onclick="mostrarHome()">
+        <i class="fas fa-home"></i> Voltar para Início
+      </button>
+
+      <!-- PRATOS TÍPICOS -->
+      <div id="pratos" class="categoria-conteudo">
+        <h2 class="secao-titulo">Pratos Típicos Brasileiros</h2>
+        <div class="item-lista">
+          <div class="item" data-nome="Feijoada Completa" data-ingredientes="feijão preto carne seca costela bacon linguiça" data-categoria="pratos">
+            <div class="item-info">
+              <div class="item-nome">Feijoada Completa</div>
+              <div class="item-ingredientes">Feijão preto, carne seca, costela suína, bacon, linguiça calabresa e paio. Acompanha arroz, couve refogada, farofa e laranja.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 42,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Baião de Dois" data-ingredientes="arroz feijão verde carne seca queijo coalho" data-categoria="pratos">
+            <div class="item-info">
+              <div class="item-nome">Baião de Dois</div>
+              <div class="item-ingredientes">Arroz e feijão verde cozidos juntos com carne seca desfiada, queijo coalho e temperos nordestinos. Acompanha farofa de manteiga.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 32,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Moqueca Baiana" data-ingredientes="peixe leite de coco dendê camarão pimentão" data-categoria="pratos">
+            <div class="item-info">
+              <div class="item-nome">Moqueca Baiana</div>
+              <div class="item-ingredientes">Postas de peixe fresco cozidas no leite de coco, azeite de dendê, tomate, cebola, pimentão e camarões. Acompanha arroz e pirão.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 48,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Galinhada Caipira" data-ingredientes="frango arroz açafrão milho quiabo" data-categoria="pratos">
+            <div class="item-info">
+              <div class="item-nome">Galinhada Caipira</div>
+              <div class="item-ingredientes">Frango caipira cozido com arroz, açafrão, milho verde, quiabo e temperos mineiros. Acompanha tutu de feijão e couve.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 36,90</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="separador"></div>
+
+        <h2 class="secao-titulo especial">Pratos Regionais</h2>
+        <div class="item-lista">
+          <div class="item" data-nome="Vaca Atolada" data-ingredientes="carne mandioca" data-categoria="pratos">
+            <div class="item-info">
+              <div class="item-nome">Vaca Atolada</div>
+              <div class="item-ingredientes">Carne de sol cozida com mandioca macia e temperos. Prato típico do interior do Nordeste. Acompanha arroz branco.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 34,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Arroz de Carreteiro" data-ingredientes="charque arroz bacon" data-categoria="pratos">
+            <div class="item-info">
+              <div class="item-nome">Arroz de Carreteiro</div>
+              <div class="item-ingredientes">Arroz cozido com charque desfiado, bacon, calabresa e temperos gaúchos. Tradição dos pampas.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 28,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Tacacá" data-ingredientes="tucupi jambu camarão" data-categoria="pratos">
+            <div class="item-info">
+              <div class="item-nome">Tacacá</div>
+              <div class="item-ingredientes">Sopa típica da Amazônia com tucupi, jambu, camarão seco e goma de tapioca. Servida bem quente.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 22,90</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PETISCOS -->
+      <div id="petiscos" class="categoria-conteudo" style="display:none;">
+        <h2 class="secao-titulo">Petiscos para Compartilhar</h2>
+        <div class="item-lista">
+          <div class="item" data-nome="Bolinhos de Bacalhau" data-ingredientes="bacalhau batata salsinha" data-categoria="petiscos">
+            <div class="item-info">
+              <div class="item-nome">Bolinhos de Bacalhau</div>
+              <div class="item-ingredientes">Bolinhos de bacalhau desfiado com batata, salsinha e temperos. Porção com 8 unidades.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 28,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Coxinha de Frango" data-ingredientes="frango catupiry" data-categoria="petiscos">
+            <div class="item-info">
+              <div class="item-nome">Coxinha de Frango</div>
+              <div class="item-ingredientes">Coxinha de frango com catupiry, massa especial e empanada crocante. Porção com 6 unidades.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 24,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Pastel de Carne" data-ingredientes="carne queijo" data-categoria="petiscos">
+            <div class="item-info">
+              <div class="item-nome">Pastel de Carne</div>
+              <div class="item-ingredientes">Pastéis fritos na hora recheados com carne moída temperada e queijo mussarela. Porção com 5 unidades.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 22,90</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORÇÕES -->
+      <div id="porcoes" class="categoria-conteudo" style="display:none;">
+        <h2 class="secao-titulo">Porções Especiais</h2>
+        <div class="item-lista">
+          <div class="item" data-nome="Mandioca Frita" data-ingredientes="mandioca" data-categoria="porcoes">
+            <div class="item-info">
+              <div class="item-nome">Mandioca Frita</div>
+              <div class="item-ingredientes">Porção generosa de mandioca frita crocante por fora e macia por dentro. Sal grosso a gosto.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 18,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Polenta Frita" data-ingredientes="polenta queijo" data-categoria="porcoes">
+            <div class="item-info">
+              <div class="item-nome">Polenta Frita</div>
+              <div class="item-ingredientes">Polenta cremosa cortada em palitos e frita até dourar. Acompanha molho de queijo.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 19,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Batata com Bacon" data-ingredientes="batata bacon cheddar" data-categoria="porcoes">
+            <div class="item-info">
+              <div class="item-nome">Batata com Bacon</div>
+              <div class="item-ingredientes">Batata frita crocante coberta com bacon em cubos e cheddar cremoso.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 22,90</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCES CASEIROS -->
+      <div id="doces" class="categoria-conteudo" style="display:none;">
+        <h2 class="secao-titulo">Doces Caseiros</h2>
+        <div class="item-lista">
+          <div class="item" data-nome="Pudim de Leite" data-ingredientes="leite condensado leite ovos" data-categoria="doces">
+            <div class="item-info">
+              <div class="item-nome">Pudim de Leite</div>
+              <div class="item-ingredientes">Pudim de leite condensado com calda de caramelo. Receita da vó Dalva.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 12,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Romeu e Julieta" data-ingredientes="goiabada queijo" data-categoria="doces">
+            <div class="item-info">
+              <div class="item-nome">Romeu e Julieta</div>
+              <div class="item-ingredientes">Fatias de queijo coalho grelhado com goiabada cascão derretida.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 14,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Bolo de Rolo" data-ingredientes="massa goiabada" data-categoria="doces">
+            <div class="item-info">
+              <div class="item-nome">Bolo de Rolo</div>
+              <div class="item-ingredientes">Tradicional bolo pernambucano de massa fina enrolada com goiabada derretida.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 13,90</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEBIDAS -->
+      <div id="bebidas" class="categoria-conteudo" style="display:none;">
+        <h2 class="secao-titulo">Bebidas Típicas</h2>
+        <div class="item-lista">
+          <div class="item" data-nome="Suco de Caju" data-ingredientes="caju natural" data-categoria="bebidas">
+            <div class="item-info">
+              <div class="item-nome">Suco de Caju</div>
+              <div class="item-ingredientes">Suco natural de caju fresco, levemente adocicado. 500ml.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 8,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Caldo de Cana" data-ingredientes="cana-de-açúcar" data-categoria="bebidas">
+            <div class="item-info">
+              <div class="item-nome">Caldo de Cana</div>
+              <div class="item-ingredientes">Caldo de cana moído na hora, puro ou com limão. 400ml.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 7,90</div>
+            </div>
+          </div>
+
+          <div class="item" data-nome="Guaraná Jesus" data-ingredientes="refrigerante" data-categoria="bebidas">
+            <div class="item-info">
+              <div class="item-nome">Guaraná Jesus</div>
+              <div class="item-ingredientes">O tradicional refrigerante rosa do Maranhão. Lata 350ml.</div>
+            </div>
+            <div class="item-preco-container">
+              <div class="item-preco">R$ 6,90</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOGOS INFANTIS (mantido do original) -->
+      <div id="jogos" class="categoria-conteudo jogos-container" style="display:none;">
+        <h2 class="secao-titulo">Jogos Infantis</h2>
+        <p style="text-align:center; color:#34495e; margin-bottom:30px; max-width:800px; margin-left:auto; margin-right:auto;">
+          Enquanto os pais aproveitam nossa gastronomia, as crianças podem se divertir com nossos jogos educativos e criativos. 
+          Uma experiência completa para toda a família!
+        </p>
+
+        <div class="jogos-grid">
+          <!-- Jogo 1: Pintura Digital -->
+          <div class="jogo-card">
+            <div class="jogo-icone">
+              <i class="fas fa-paint-brush"></i>
+            </div>
+            <h3 class="jogo-titulo">Pintura Digital</h3>
+            <p class="jogo-descricao">
+              Solte a criatividade pintando desenhos incríveis! Escolha entre diversas cores e pincéis para criar sua obra de arte.
+            </p>
+            <button class="jogo-btn" onclick="abrirJogo('pintura')">
+              <i class="fas fa-play"></i> Jogar
+            </button>
+          </div>
+
+          <!-- Jogo 2: Jogo da Memória -->
+          <div class="jogo-card">
+            <div class="jogo-icone">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3 class="jogo-titulo">Jogo da Memória</h3>
+            <p class="jogo-descricao">
+              Encontre os pares de cartas iguais! Um jogo clássico que estimula a memória e a concentração das crianças.
+            </p>
+            <button class="jogo-btn" onclick="abrirJogo('memoria')">
+              <i class="fas fa-play"></i> Jogar
+            </button>
+          </div>
+
+          <!-- Jogo 3: Jogo da Forca -->
+          <div class="jogo-card">
+            <div class="jogo-icone">
+              <i class="fas fa-user-alt"></i>
+            </div>
+            <h3 class="jogo-titulo">Jogo da Forca</h3>
+            <p class="jogo-descricao">
+              Adivinhe a palavra antes que o boneco seja completado! Um jogo divertido que expande o vocabulário.
+            </p>
+            <button class="jogo-btn" onclick="abrirJogo('forca')">
+              <i class="fas fa-play"></i> Jogar
+            </button>
+          </div>
+
+          <!-- Jogo 4: Labirinto -->
+          <div class="jogo-card">
+            <div class="jogo-icone">
+              <i class="fas fa-road"></i>
+            </div>
+            <h3 class="jogo-titulo">Labirinto Mágico</h3>
+            <p class="jogo-descricao">
+              Ajude o personagem a encontrar o caminho até a saída! Desenvolve o raciocínio lógico e a orientação espacial.
+            </p>
+            <button class="jogo-btn" onclick="abrirJogo('labirinto')">
+              <i class="fas fa-play"></i> Jogar
+            </button>
+          </div>
+
+          <!-- Jogo 5: Ligar Pontos -->
+          <div class="jogo-card">
+            <div class="jogo-icone">
+              <i class="fas fa-connectdevelop"></i>
+            </div>
+            <h3 class="jogo-titulo">Ligar os Pontos</h3>
+            <p class="jogo-descricao">
+              Conecte os pontos numerados para revelar desenhos surpresa! Perfeito para aprender números e formas.
+            </p>
+            <button class="jogo-btn" onclick="abrirJogo('pontos')">
+              <i class="fas fa-play"></i> Jogar
+            </button>
+          </div>
+        </div>
+
+        <div class="instrucoes-jogo">
+          <h3>Como usar os jogos:</h3>
+          <ul>
+            <li>Clique em qualquer jogo para começar a brincar</li>
+            <li>Todos os jogos funcionam diretamente no navegador</li>
+            <li>Não é necessário instalar nada</li>
+            <li>Os jogos são educativos e seguros para crianças</li>
+            <li>Divirta-se enquanto espera o pedido chegar!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="rodape">
+      <p>Sabor da Terra • Cozinha Brasileira Autêntica</p>
+      <div class="rodape-info">
+        <div class="info-item"><i class="fas fa-clock"></i><span>Terça a Domingo: 18h às 23h</span></div>
+        <div class="info-item"><i class="fas fa-phone"></i><span>(11) 9876-5432</span></div>
+        <div class="info-item"><i class="fas fa-map-marker-alt"></i><span>Av. Brasil, 456 - Centro</span></div>
+      </div>
+      <p style="margin-top:20px; font-size:.85rem; color:#999;">
+        Cardápio sujeito a alteração • Imagens meramente ilustrativas • Consulte disponibilidade
+      </p>
+    </div>
+  </div>
+
+  <!-- Modais para os jogos (mantidos do original) -->
+  
+  <!-- Modal Pintura Digital -->
+  <div id="modal-pintura" class="jogo-modal">
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h2 class="modal-titulo">Pintura Digital</h2>
+        <button class="fechar-modal" onclick="fecharModal('pintura')">&times;</button>
+      </div>
+      <div class="pintura-area">
+        <div class="desenho-container">
+          <canvas id="canvasPintura" width="500" height="300"></canvas>
+        </div>
+        
+        <div class="cores-container">
+          <div class="cor-btn" style="background-color: #ff0000;" onclick="selecionarCor('#ff0000')"></div>
+          <div class="cor-btn" style="background-color: #00ff00;" onclick="selecionarCor('#00ff00')"></div>
+          <div class="cor-btn" style="background-color: #0000ff;" onclick="selecionarCor('#0000ff')"></div>
+          <div class="cor-btn" style="background-color: #ffff00;" onclick="selecionarCor('#ffff00')"></div>
+          <div class="cor-btn" style="background-color: #ff00ff;" onclick="selecionarCor('#ff00ff')"></div>
+          <div class="cor-btn" style="background-color: #00ffff;" onclick="selecionarCor('#00ffff')"></div>
+          <div class="cor-btn" style="background-color: #ff8800;" onclick="selecionarCor('#ff8800')"></div>
+          <div class="cor-btn" style="background-color: #8800ff;" onclick="selecionarCor('#8800ff')"></div>
+          <div class="cor-btn" style="background-color: #000000;" onclick="selecionarCor('#000000')"></div>
+          <div class="cor-btn" style="background-color: #ffffff; border-color: #ccc;" onclick="selecionarCor('#ffffff')"></div>
+        </div>
+        
+        <div class="tamanho-pincel">
+          <span>Tamanho do pincel:</span>
+          <input type="range" id="tamanhoPincel" min="1" max="20" value="5">
+          <span id="valorPincel">5</span>
+        </div>
+        
+        <div class="ferramentas-pintura">
+          <button class="ferramenta-btn" id="btnPincel" onclick="selecionarFerramenta('pincel')">Pincel</button>
+          <button class="ferramenta-btn" id="btnBorracha" onclick="selecionarFerramenta('borracha')">Borracha</button>
+          <button class="ferramenta-btn" onclick="limparCanvas()">Limpar Tudo</button>
+          <button class="ferramenta-btn" onclick="salvarDesenho()">Salvar Desenho</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Jogo da Memória -->
+  <div id="modal-memoria" class="jogo-modal">
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h2 class="modal-titulo">Jogo da Memória</h2>
+        <button class="fechar-modal" onclick="fecharModal('memoria')">&times;</button>
+      </div>
+      <div style="text-align: center;">
+        <p>Encontre os pares de alimentos iguais! Clique nas cartas para virá-las.</p>
+        <div style="margin: 20px 0;">
+          <span style="font-weight: bold; color: #d35400;">Tentativas: </span>
+          <span id="contador-tentativas">0</span>
+          <span style="margin-left: 20px; font-weight: bold; color: #d35400;">Pares encontrados: </span>
+          <span id="contador-pares">0/6</span>
+        </div>
+        <div class="memoria-grid" id="memoria-grid">
+          <!-- As cartas serão geradas pelo JavaScript -->
+        </div>
+        <button class="jogo-btn" style="margin-top: 30px;" onclick="iniciarJogoMemoria()">Recomeçar Jogo</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Jogo da Forca -->
+  <div id="modal-forca" class="jogo-modal">
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h2 class="modal-titulo">Jogo da Forca</h2>
+        <button class="fechar-modal" onclick="fecharModal('forca')">&times;</button>
+      </div>
+      <div class="forca-container">
+        <div class="forca-visual">
+          <div class="forca-parte base"></div>
+          <div class="forca-parte poste"></div>
+          <div class="forca-parte topo"></div>
+          <div class="forca-parte corda"></div>
+          <div class="cabeca" id="cabeca"></div>
+          <div class="corpo" id="corpo"></div>
+          <div class="braco-esquerdo" id="braco-esquerdo"></div>
+          <div class="braco-direito" id="braco-direito"></div>
+          <div class="perna-esquerda" id="perna-esquerda"></div>
+          <div class="perna-direita" id="perna-direita"></div>
+        </div>
+        
+        <div style="text-align: center; margin: 20px 0;">
+          <p id="dica-forca">Dica: Um alimento muito popular no Brasil</p>
+          <div class="palavra-container" id="palavra-forca">
+            <!-- As letras serão geradas pelo JavaScript -->
+          </div>
+          <p id="status-forca">Tente adivinhar a palavra! Você tem 6 chances.</p>
+        </div>
+        
+        <div class="teclado" id="teclado-forca">
+          <!-- O teclado será gerado pelo JavaScript -->
+        </div>
+        
+        <button class="jogo-btn" style="margin-top: 20px;" onclick="iniciarJogoForca()">Nova Palavra</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Labirinto -->
+  <div id="modal-labirinto" class="jogo-modal">
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h2 class="modal-titulo">Labirinto Mágico</h2>
+        <button class="fechar-modal" onclick="fecharModal('labirinto')">&times;</button>
+      </div>
+      <div class="labirinto-container">
+        <p>Ajude o personagem (●) a chegar até a saída (★) evitando as paredes!</p>
+        <div class="labirinto-grid" id="labirinto-grid">
+          <!-- O labirinto será gerado pelo JavaScript -->
+        </div>
+        <div class="controles-labirinto">
+          <div class="controles-setas">
+            <div></div>
+            <button class="controle-btn" onclick="moverJogador('cima')">↑</button>
+            <div></div>
+            <button class="controle-btn" onclick="moverJogador('esquerda')">←</button>
+            <div></div>
+            <button class="controle-btn" onclick="moverJogador('direita')">→</button>
+            <div></div>
+            <button class="controle-btn" onclick="moverJogador('baixo')">↓</button>
+            <div></div>
+          </div>
+          <div style="margin-top: 15px;">
+            <span style="font-weight: bold; color: #d35400;">Movimentos: </span>
+            <span id="contador-movimentos">0</span>
+          </div>
+          <button class="jogo-btn" style="margin-top: 15px;" onclick="iniciarLabirinto()">Novo Labirinto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Ligar Pontos -->
+  <div id="modal-pontos" class="jogo-modal">
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h2 class="modal-titulo">Ligar os Pontos</h2>
+        <button class="fechar-modal" onclick="fecharModal('pontos')">&times;</button>
+      </div>
+      <div class="ligar-pontos-container">
+        <p>Conecte os pontos na ordem numérica para revelar o desenho surpresa!</p>
+        <canvas id="canvasPontos" width="500" height="300"></canvas>
+        <div style="margin: 20px 0;">
+          <span style="font-weight: bold; color: #d35400;">Pontos conectados: </span>
+          <span id="contador-pontos">0/8</span>
+        </div>
+        <div class="ferramentas-pintura">
+          <button class="ferramenta-btn" onclick="iniciarPontos()">Novo Desenho</button>
+          <button class="ferramenta-btn" onclick="mostrarSolucao()">Mostrar Solução</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão para pedir para viagem -->
+  <a href="pedido.html" class="btn-viagem" id="btn-viagem" aria-label="Pedir para viagem">
+    <i class="fas fa-shopping-bag"></i>
+    Pedir para Viagem
+  </a>
+
+  <!-- Botão flutuante para voltar ao topo -->
+  <button class="btn-topo" id="btn-topo" onclick="voltarTopo()" aria-label="Voltar ao topo">
+    ↑ Topo
+  </button>
+
+  <script>
+    // ===========================================
+    // JAVASCRIPT COMPLETO (mantido do original com adaptações mínimas)
+    // ===========================================
+    
+    // Variáveis globais para os jogos
+    let categoriaAtual = 'home';
+    let corAtual = '#ff0000';
+    let tamanhoPincel = 5;
+    let ferramentaAtual = 'pincel';
+    let canvasPintura, ctxPintura;
+    let desenhando = false;
+    let ultimoX, ultimoY;
+    
+    // Variáveis do jogo da memória
+    let cartasViradas = [];
+    let paresEncontrados = 0;
+    let tentativas = 0;
+    let jogoMemoriaAtivo = false;
+    
+    // Variáveis do jogo da forca
+    let palavraForca, palavraOculta, errosForca, letrasUsadas;
+    const palavrasForca = [
+      { palavra: "FEIJOADA", dica: "Prato típico brasileiro com feijão preto" },
+      { palavra: "MOQUECA", dica: "Ensopado de peixe com dendê" },
+      { palavra: "MANDIOCA", dica: "Raiz muito usada na culinária brasileira" },
+      { palavra: "BACALHAU", dica: "Peixe salgado muito usado em bolinhos" },
+      { palavra: "GUARANA", dica: "Refrigerante típico do Brasil" },
+      { palavra: "CAJU", dica: "Fruta que também é suco" }
+    ];
+    
+    // Variáveis do labirinto
+    let labirinto = [];
+    let jogadorPos = { x: 1, y: 1 };
+    let movimentos = 0;
+    
+    // Variáveis do jogo de ligar pontos
+    let pontos = [];
+    let pontoAtual = 0;
+    let canvasPontos, ctxPontos;
+
+    // Funções principais da navegação
+    function setBuscaVisivel(visivel) {
+      const blocoBusca = document.getElementById('topbar-search');
+      if (!blocoBusca) return;
+      blocoBusca.style.display = visivel ? 'block' : 'none';
+    }
+
+    function atualizarBotaoLimpar() {
+      const buscaInput = document.getElementById('busca-input');
+      const botaoLimpar = document.getElementById('busca-limpar');
+      const termo = buscaInput.value.trim();
+      
+      botaoLimpar.style.display = termo.length > 0 ? 'block' : 'none';
+    }
+
+    function limparBusca() {
+      const buscaInput = document.getElementById('busca-input');
+      buscaInput.value = '';
+      
+      atualizarBotaoLimpar();
+      
+      if (categoriaAtual !== 'home') {
+        resetFiltroCategoria(categoriaAtual);
+      }
+      
+      buscaInput.blur();
+    }
+
+    function setContador(qtd, termo = '') {
+      const contador = document.getElementById('contador-resultados');
+      const nenhumResultado = document.getElementById('nenhum-resultado');
+      const termoBusca = document.getElementById('termo-busca');
+      const numero = document.getElementById('numero-resultados');
+
+      if (qtd === null) {
+        contador.style.display = 'none';
+        nenhumResultado.style.display = 'none';
+        contador.innerHTML = `<span id="numero-resultados">0</span> resultados encontrados`;
+        return;
+      }
+
+      if (qtd > 0) {
+        contador.style.display = 'block';
+        nenhumResultado.style.display = 'none';
+        contador.style.color = '#d35400';
+        numero.textContent = qtd;
+      } else {
+        contador.style.display = 'none';
+        nenhumResultado.style.display = 'block';
+        termoBusca.textContent = termo;
+      }
+    }
+
+    function normalizar(s) {
+      return (s || '').toLowerCase().trim();
+    }
+
+    function resetFiltroCategoria(categoria) {
+      const itens = document.querySelectorAll(`#${categoria} .item`);
+      itens.forEach(item => item.style.display = 'flex');
+      setContador(null);
+    }
+
+    function filtrarCategoriaAtual(termo) {
+      if (categoriaAtual === 'home') return;
+
+      const t = normalizar(termo);
+      const itens = document.querySelectorAll(`#${categoriaAtual} .item`);
+      let count = 0;
+
+      itens.forEach(item => {
+        const nome = normalizar(item.getAttribute('data-nome'));
+        const ing = normalizar(item.getAttribute('data-ingredientes'));
+        const match = nome.includes(t) || ing.includes(t);
+        item.style.display = match ? 'flex' : 'none';
+        if (match) count++;
+      });
+
+      setContador(count, t);
+    }
+
+    // Funções para os jogos
+    function abrirJogo(jogo) {
+      const modal = document.getElementById(`modal-${jogo}`);
+      if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // Inicializar o jogo específico
+        switch(jogo) {
+          case 'pintura':
+            inicializarPintura();
+            break;
+          case 'memoria':
+            iniciarJogoMemoria();
+            break;
+          case 'forca':
+            iniciarJogoForca();
+            break;
+          case 'labirinto':
+            iniciarLabirinto();
+            break;
+          case 'pontos':
+            iniciarPontos();
+            break;
+        }
+      }
+    }
+
+    function fecharModal(jogo) {
+      const modal = document.getElementById(`modal-${jogo}`);
+      if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Jogo de Pintura Digital
+    function inicializarPintura() {
+      canvasPintura = document.getElementById('canvasPintura');
+      ctxPintura = canvasPintura.getContext('2d');
+      
+      // Configurar canvas
+      ctxPintura.fillStyle = '#ffffff';
+      ctxPintura.fillRect(0, 0, canvasPintura.width, canvasPintura.height);
+      
+      // Configurar eventos
+      canvasPintura.addEventListener('mousedown', iniciarDesenho);
+      canvasPintura.addEventListener('mousemove', desenhar);
+      canvasPintura.addEventListener('mouseup', pararDesenho);
+      canvasPintura.addEventListener('mouseout', pararDesenho);
+      
+      // Para touch devices
+      canvasPintura.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent('mousedown', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        canvasPintura.dispatchEvent(mouseEvent);
+      });
+      
+      canvasPintura.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent('mousemove', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        canvasPintura.dispatchEvent(mouseEvent);
+      });
+      
+      canvasPintura.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        const mouseEvent = new MouseEvent('mouseup');
+        canvasPintura.dispatchEvent(mouseEvent);
+      });
+      
+      // Selecionar primeira cor
+      selecionarCor('#ff0000');
+      selecionarFerramenta('pincel');
+      
+      // Configurar controle de tamanho do pincel
+      const tamanhoPincelInput = document.getElementById('tamanhoPincel');
+      const valorPincel = document.getElementById('valorPincel');
+      
+      tamanhoPincelInput.addEventListener('input', function() {
+        tamanhoPincel = this.value;
+        valorPincel.textContent = this.value;
+      });
+    }
+
+    function iniciarDesenho(e) {
+      desenhando = true;
+      const rect = canvasPintura.getBoundingClientRect();
+      ultimoX = e.clientX - rect.left;
+      ultimoY = e.clientY - rect.top;
+      
+      // Desenhar um ponto inicial
+      ctxPintura.beginPath();
+      ctxPintura.arc(ultimoX, ultimoY, tamanhoPincel / 2, 0, Math.PI * 2);
+      ctxPintura.fill();
+    }
+
+    function desenhar(e) {
+      if (!desenhando) return;
+      
+      const rect = canvasPintura.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      ctxPintura.lineWidth = tamanhoPincel;
+      ctxPintura.lineCap = 'round';
+      
+      if (ferramentaAtual === 'borracha') {
+        ctxPintura.strokeStyle = '#ffffff';
+      } else {
+        ctxPintura.strokeStyle = corAtual;
+      }
+      
+      ctxPintura.beginPath();
+      ctxPintura.moveTo(ultimoX, ultimoY);
+      ctxPintura.lineTo(x, y);
+      ctxPintura.stroke();
+      
+      ultimoX = x;
+      ultimoY = y;
+    }
+
+    function pararDesenho() {
+      desenhando = false;
+    }
+
+    function selecionarCor(cor) {
+      corAtual = cor;
+      
+      // Atualizar seleção visual
+      document.querySelectorAll('.cor-btn').forEach(btn => {
+        btn.classList.remove('ativo');
+      });
+      
+      // Encontrar o botão com a cor correspondente
+      const botoes = document.querySelectorAll('.cor-btn');
+      for (let btn of botoes) {
+        if (btn.style.backgroundColor === cor || 
+            (cor === '#ffffff' && btn.style.backgroundColor === 'rgb(255, 255, 255)')) {
+          btn.classList.add('ativo');
+          break;
+        }
+      }
+      
+      // Voltar para o pincel se estava usando borracha
+      if (ferramentaAtual === 'borracha') {
+        selecionarFerramenta('pincel');
+      }
+    }
+
+    function selecionarFerramenta(ferramenta) {
+      ferramentaAtual = ferramenta;
+      
+      // Atualizar seleção visual
+      document.getElementById('btnPincel').classList.remove('ativo');
+      document.getElementById('btnBorracha').classList.remove('ativo');
+      
+      if (ferramenta === 'pincel') {
+        document.getElementById('btnPincel').classList.add('ativo');
+      } else if (ferramenta === 'borracha') {
+        document.getElementById('btnBorracha').classList.add('ativo');
+      }
+    }
+
+    function limparCanvas() {
+      ctxPintura.fillStyle = '#ffffff';
+      ctxPintura.fillRect(0, 0, canvasPintura.width, canvasPintura.height);
+    }
+
+    function salvarDesenho() {
+      alert('Desenho salvo! Em uma versão real, isso enviaria o desenho para impressão ou salvaria no dispositivo.');
+    }
+
+    // Jogo da Memória
+    function iniciarJogoMemoria() {
+      const grid = document.getElementById('memoria-grid');
+      grid.innerHTML = '';
+      cartasViradas = [];
+      paresEncontrados = 0;
+      tentativas = 0;
+      jogoMemoriaAtivo = true;
+      
+      // Atualizar contadores
+      document.getElementById('contador-tentativas').textContent = '0';
+      document.getElementById('contador-pares').textContent = '0/6';
+      
+      // Emojis de alimentos para o jogo
+      const emojis = ['🍕', '🍔', '🌭', '🥗', '🍦', '🍩', '🍕', '🍔', '🌭', '🥗', '🍦', '🍩'];
+      
+      // Embaralhar os emojis
+      for (let i = emojis.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [emojis[i], emojis[j]] = [emojis[j], emojis[i]];
+      }
+      
+      // Criar as cartas
+      emojis.forEach((emoji, index) => {
+        const carta = document.createElement('div');
+        carta.className = 'carta';
+        carta.dataset.index = index;
+        carta.dataset.emoji = emoji;
+        carta.innerHTML = emoji;
+        carta.onclick = () => virarCarta(index);
+        grid.appendChild(carta);
+      });
+    }
+
+    function virarCarta(index) {
+      if (!jogoMemoriaAtivo || cartasViradas.length >= 2) return;
+      
+      const carta = document.querySelector(`.carta[data-index="${index}"]`);
+      
+      // Se a carta já está virada ou encontrada, não faz nada
+      if (carta.classList.contains('virada') || carta.classList.contains('encontrada')) return;
+      
+      // Virar a carta
+      carta.classList.add('virada');
+      cartasViradas.push({ index, elemento: carta });
+      
+      // Se duas cartas estão viradas, verificar se são iguais
+      if (cartasViradas.length === 2) {
+        tentativas++;
+        document.getElementById('contador-tentativas').textContent = tentativas;
+        
+        const [carta1, carta2] = cartasViradas;
+        
+        if (carta1.elemento.dataset.emoji === carta2.elemento.dataset.emoji) {
+          // Par encontrado
+          carta1.elemento.classList.add('encontrada');
+          carta2.elemento.classList.add('encontrada');
+          paresEncontrados++;
+          document.getElementById('contador-pares').textContent = `${paresEncontrados}/6`;
+          
+          cartasViradas = [];
+          
+          // Verificar se o jogo terminou
+          if (paresEncontrados === 6) {
+            setTimeout(() => {
+              alert(`Parabéns! Você completou o jogo com ${tentativas} tentativas!`);
+              jogoMemoriaAtivo = false;
+            }, 500);
+          }
+        } else {
+          // Não é um par, virar de volta após um tempo
+          jogoMemoriaAtivo = false;
+          setTimeout(() => {
+            carta1.elemento.classList.remove('virada');
+            carta2.elemento.classList.remove('virada');
+            cartasViradas = [];
+            jogoMemoriaAtivo = true;
+          }, 1000);
+        }
+      }
+    }
+
+    // Jogo da Forca
+    function iniciarJogoForca() {
+      // Escolher uma palavra aleatória
+      const palavraObj = palavrasForca[Math.floor(Math.random() * palavrasForca.length)];
+      palavraForca = palavraObj.palavra;
+      palavraOculta = '_'.repeat(palavraForca.length);
+      errosForca = 0;
+      letrasUsadas = [];
+      
+      // Atualizar interface
+      document.getElementById('dica-forca').textContent = `Dica: ${palavraObj.dica}`;
+      document.getElementById('status-forca').textContent = 'Tente adivinhar a palavra! Você tem 6 chances.';
+      
+      // Atualizar palavra oculta
+      atualizarPalavraOculta();
+      
+      // Resetar boneco da forca
+      ['cabeca', 'corpo', 'braco-esquerdo', 'braco-direito', 'perna-esquerda', 'perna-direita'].forEach(parte => {
+        document.getElementById(parte).style.display = 'none';
+      });
+      
+      // Criar teclado
+      criarTeclado();
+    }
+
+    function atualizarPalavraOculta() {
+      const container = document.getElementById('palavra-forca');
+      container.innerHTML = '';
+      
+      for (let i = 0; i < palavraOculta.length; i++) {
+        const letraDiv = document.createElement('div');
+        letraDiv.className = 'letra-palavra';
+        letraDiv.textContent = palavraOculta[i];
+        container.appendChild(letraDiv);
+      }
+    }
+
+    function criarTeclado() {
+      const teclado = document.getElementById('teclado-forca');
+      teclado.innerHTML = '';
+      
+      const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      
+      letras.forEach(letra => {
+        const tecla = document.createElement('button');
+        tecla.className = 'tecla';
+        tecla.textContent = letra;
+        tecla.onclick = () => tentarLetra(letra);
+        teclado.appendChild(tecla);
+      });
+    }
+
+    function tentarLetra(letra) {
+      // Se a letra já foi usada, não faz nada
+      if (letrasUsadas.includes(letra)) return;
+      
+      letrasUsadas.push(letra);
+      const tecla = document.querySelector(`.tecla:contains('${letra}')`);
+      if (!tecla) return;
+      
+      // Verificar se a letra está na palavra
+      if (palavraForca.includes(letra)) {
+        // Atualizar palavra oculta
+        let novaPalavraOculta = '';
+        for (let i = 0; i < palavraForca.length; i++) {
+          if (palavraForca[i] === letra) {
+            novaPalavraOculta += letra;
+          } else {
+            novaPalavraOculta += palavraOculta[i];
+          }
+        }
+        palavraOculta = novaPalavraOculta;
+        
+        // Atualizar interface
+        tecla.classList.add('correta');
+        atualizarPalavraOculta();
+        
+        // Verificar se ganhou
+        if (!palavraOculta.includes('_')) {
+          document.getElementById('status-forca').textContent = 'Parabéns! Você acertou a palavra!';
+          document.getElementById('status-forca').style.color = '#27ae60';
+        }
+      } else {
+        // Letra errada
+        errosForca++;
+        tecla.classList.add('errada');
+        
+        // Adicionar parte do boneco
+        const partes = ['cabeca', 'corpo', 'braco-esquerdo', 'braco-direito', 'perna-esquerda', 'perna-direita'];
+        if (errosForca <= 6) {
+          document.getElementById(partes[errosForca - 1]).style.display = 'block';
+        }
+        
+        // Verificar se perdeu
+        if (errosForca >= 6) {
+          document.getElementById('status-forca').textContent = `Game Over! A palavra era: ${palavraForca}`;
+          document.getElementById('status-forca').style.color = '#e74c3c';
+        } else {
+          document.getElementById('status-forca').textContent = `Letra errada! Você tem ${6 - errosForca} chances restantes.`;
+        }
+      }
+      
+      // Marcar tecla como usada
+      tecla.classList.add('usada');
+    }
+
+    // Jogo do Labirinto
+    function iniciarLabirinto() {
+      // Resetar variáveis
+      movimentos = 0;
+      jogadorPos = { x: 1, y: 1 };
+      document.getElementById('contador-movimentos').textContent = '0';
+      
+      // Criar labirinto (10x10)
+      labirinto = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+        [1, 1, 1, 0, 1, 0, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+        [1, 0, 1, 1, 1, 1, 1, 0, 1, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+        [1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+        [1, 0, 1, 0, 0, 0, 1, 0, 2, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      ];
+      
+      // 0 = caminho, 1 = parede, 2 = saída
+      
+      // Renderizar labirinto
+      const grid = document.getElementById('labirinto-grid');
+      grid.innerHTML = '';
+      
+      for (let y = 0; y < 10; y++) {
+        for (let x = 0; x < 10; x++) {
+          const celula = document.createElement('div');
+          celula.className = 'celula';
+          
+          if (labirinto[y][x] === 1) {
+            celula.classList.add('parede');
+          } else if (labirinto[y][x] === 2) {
+            celula.classList.add('fim');
+            celula.innerHTML = '★';
+          } else if (x === 1 && y === 1) {
+            celula.classList.add('inicio');
+            celula.innerHTML = '●';
+          }
+          
+          grid.appendChild(celula);
+        }
+      }
+      
+      // Atualizar posição do jogador
+      atualizarPosicaoJogador();
+    }
+
+    function atualizarPosicaoJogador() {
+      // Limpar posição anterior
+      document.querySelectorAll('.celula.jogador').forEach(celula => {
+        celula.classList.remove('jogador');
+        celula.innerHTML = '';
+      });
+      
+      // Marcar nova posição
+      const celulas = document.querySelectorAll('.celula');
+      const index = jogadorPos.y * 10 + jogadorPos.x;
+      celulas[index].classList.add('jogador');
+      celulas[index].innerHTML = '●';
+    }
+
+    function moverJogador(direcao) {
+      let novoX = jogadorPos.x;
+      let novoY = jogadorPos.y;
+      
+      switch(direcao) {
+        case 'cima': novoY--; break;
+        case 'baixo': novoY++; break;
+        case 'esquerda': novoX--; break;
+        case 'direita': novoX++; break;
+      }
+      
+      // Verificar se a nova posição é válida
+      if (novoX >= 0 && novoX < 10 && novoY >= 0 && novoY < 10 && labirinto[novoY][novoX] !== 1) {
+        jogadorPos.x = novoX;
+        jogadorPos.y = novoY;
+        movimentos++;
+        document.getElementById('contador-movimentos').textContent = movimentos;
+        
+        atualizarPosicaoJogador();
+        
+        // Verificar se chegou ao fim
+        if (labirinto[novoY][novoX] === 2) {
+          setTimeout(() => {
+            alert(`Parabéns! Você encontrou a saída em ${movimentos} movimentos!`);
+          }, 300);
+        }
+      }
+    }
+
+    // Jogo de Ligar Pontos
+    function iniciarPontos() {
+      canvasPontos = document.getElementById('canvasPontos');
+      ctxPontos = canvasPontos.getContext('2d');
+      
+      // Limpar canvas
+      ctxPontos.clearRect(0, 0, canvasPontos.width, canvasPontos.height);
+      
+      // Resetar variáveis
+      pontoAtual = 0;
+      pontos = [];
+      document.getElementById('contador-pontos').textContent = '0/8';
+      
+      // Gerar pontos aleatórios
+      for (let i = 0; i < 8; i++) {
+        const x = 50 + Math.random() * (canvasPontos.width - 100);
+        const y = 50 + Math.random() * (canvasPontos.height - 100);
+        pontos.push({ x, y, numero: i + 1 });
+      }
+      
+      // Ordenar pontos para criar uma forma
+      pontos.sort((a, b) => a.x - b.x);
+      
+      // Desenhar pontos
+      desenharPontos();
+      
+      // Adicionar evento de clique
+      canvasPontos.onclick = verificarCliquePonto;
+    }
+
+    function desenharPontos() {
+      // Limpar canvas
+      ctxPontos.clearRect(0, 0, canvasPontos.width, canvasPontos.height);
+      
+      // Desenhar linhas entre pontos conectados
+      if (pontoAtual > 1) {
+        ctxPontos.beginPath();
+        ctxPontos.moveTo(pontos[0].x, pontos[0].y);
+        
+        for (let i = 1; i < pontoAtual; i++) {
+          ctxPontos.lineTo(pontos[i].x, pontos[i].y);
+        }
+        
+        ctxPontos.strokeStyle = '#d35400';
+        ctxPontos.lineWidth = 3;
+        ctxPontos.stroke();
+      }
+      
+      // Desenhar pontos
+      pontos.forEach((ponto, index) => {
+        ctxPontos.beginPath();
+        ctxPontos.arc(ponto.x, ponto.y, 10, 0, Math.PI * 2);
+        
+        if (index < pontoAtual) {
+          ctxPontos.fillStyle = '#d35400';
+        } else {
+          ctxPontos.fillStyle = '#e74c3c';
+        }
+        
+        ctxPontos.fill();
+        
+        // Desenhar número
+        ctxPontos.fillStyle = '#ffffff';
+        ctxPontos.font = 'bold 12px Arial';
+        ctxPontos.textAlign = 'center';
+        ctxPontos.textBaseline = 'middle';
+        ctxPontos.fillText(ponto.numero, ponto.x, ponto.y);
+      });
+    }
+
+    function verificarCliquePonto(event) {
+      const rect = canvasPontos.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      
+      // Verificar se clicou em algum ponto
+      for (let i = 0; i < pontos.length; i++) {
+        const ponto = pontos[i];
+        const distancia = Math.sqrt((x - ponto.x) ** 2 + (y - ponto.y) ** 2);
+        
+        if (distancia <= 15) {
+          // Se clicou no próximo ponto da sequência
+          if (i === pontoAtual) {
+            pontoAtual++;
+            document.getElementById('contador-pontos').textContent = `${pontoAtual}/8`;
+            desenharPontos();
+            
+            // Se completou todos os pontos
+            if (pontoAtual === 8) {
+              setTimeout(() => {
+                alert('Parabéns! Você completou o desenho!');
+              }, 300);
+            }
+          }
+          break;
+        }
+      }
+    }
+
+    function mostrarSolucao() {
+      // Conectar todos os pontos
+      pontoAtual = 8;
+      document.getElementById('contador-pontos').textContent = '8/8';
+      desenharPontos();
+    }
+
+    // Funções de navegação e UI
+    function atualizarBotoesFlutuantes() {
+      const btnTopo = document.getElementById('btn-topo');
+      const btnViagem = document.getElementById('btn-viagem');
+      
+      if (!btnTopo || !btnViagem) return;
+      
+      btnTopo.style.display = (window.scrollY > 300) ? 'block' : 'none';
+      btnViagem.style.display = 'block';
+      
+      if (window.innerWidth < 768 && window.scrollY > 300) {
+        btnViagem.style.bottom = '30px';
+      } else {
+        btnViagem.style.bottom = '18px';
+        if (window.innerWidth < 768) {
+          btnViagem.style.bottom = '12px';
+        }
+      }
+    }
+
+    function voltarTopo() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const buscaInput = document.getElementById('busca-input');
+      const botaoLimpar = document.getElementById('busca-limpar');
+
+      botaoLimpar.style.display = 'none';
+
+      buscaInput.addEventListener('input', function () {
+        const termo = this.value;
+        
+        atualizarBotaoLimpar();
+        
+        if (categoriaAtual === 'home') return;
+
+        if (normalizar(termo).length > 0) {
+          filtrarCategoriaAtual(termo);
+        } else {
+          resetFiltroCategoria(categoriaAtual);
+        }
+      });
+
+      botaoLimpar.addEventListener('click', limparBusca);
+
+      buscaInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          this.blur();
+          
+          if (window.innerWidth < 768) {
+            window.scrollBy({ top: 100, behavior: 'smooth' });
+          }
+        }
+        
+        if (e.key === 'Escape') {
+          limparBusca();
+        }
+      });
+
+      window.addEventListener('scroll', atualizarBotoesFlutuantes, { passive: true });
+      window.addEventListener('resize', atualizarBotoesFlutuantes);
+      atualizarBotoesFlutuantes();
+
+      mostrarHome();
+      configurarEfeitosItens();
+    });
+
+    function mostrarHome() {
+      categoriaAtual = 'home';
+      setBuscaVisivel(false);
+      setContador(null);
+
+      document.getElementById('home-container').style.display = 'block';
+      document.getElementById('categorias-container').style.display = 'none';
+
+      document.getElementById('busca-input').value = '';
+      atualizarBotaoLimpar();
+
+      document.querySelectorAll('.menu-item').forEach(btn => {
+        btn.classList.remove('ativo');
+        if (btn.textContent.trim() === 'Início') btn.classList.add('ativo');
+      });
+
+      const home = document.getElementById('home-container');
+      home.style.opacity = '0';
+      setTimeout(() => {
+        home.style.transition = 'opacity 0.5s ease-out';
+        home.style.opacity = '1';
+      }, 10);
+    }
+
+    function mostrarCategoria(categoria) {
+      categoriaAtual = categoria;
+      setBuscaVisivel(categoria !== 'jogos');
+
+      const buscaInput = document.getElementById('busca-input');
+      buscaInput.value = '';
+      atualizarBotaoLimpar();
+      setContador(null);
+
+      document.getElementById('home-container').style.display = 'none';
+      document.getElementById('categorias-container').style.display = 'block';
+
+      document.querySelectorAll('.categoria-conteudo').forEach(div => {
+        div.style.display = 'none';
+        div.style.opacity = '0';
+      });
+
+      const categoriaElemento = document.getElementById(categoria);
+      categoriaElemento.style.display = 'block';
+
+      if (categoria !== 'jogos') {
+        resetFiltroCategoria(categoria);
+      }
+
+      setTimeout(() => {
+        categoriaElemento.style.transition = 'opacity 0.5s ease-out';
+        categoriaElemento.style.opacity = '1';
+      }, 10);
+
+      document.querySelectorAll('.menu-item').forEach(btn => {
+        btn.classList.remove('ativo');
+        if (btn.textContent.toLowerCase().includes(categoria.toLowerCase())) {
+          btn.classList.add('ativo');
+        }
+      });
+
+      const y = categoriaElemento.getBoundingClientRect().top + window.scrollY - 12;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    function configurarEfeitosItens() {
+      document.querySelectorAll('.categoria-card').forEach(card => {
+        card.addEventListener('mouseenter', function () {
+          this.style.transform = 'translateY(-5px)';
+          this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.1)';
+        });
+        card.addEventListener('mouseleave', function () {
+          this.style.transform = 'translateY(0)';
+          this.style.boxShadow = 'none';
+        });
+      });
+
+      document.querySelectorAll('.item').forEach(item => {
+        item.addEventListener('mouseenter', function () {
+          this.style.transform = 'translateY(-5px)';
+          this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+        });
+        item.addEventListener('mouseleave', function () {
+          this.style.transform = 'translateY(0)';
+          this.style.boxShadow = 'none';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
